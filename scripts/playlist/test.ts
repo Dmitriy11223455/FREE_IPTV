@@ -214,6 +214,12 @@ async function processPlaylists() {
           continue;
         }
 
+        if (cleanCheckLink.toLowerCase().includes('cdn.ntv.ru')) {
+          console.log("Пропускаем...");
+          finalChannels.push(lines.join('\n'));
+          continue;
+        }
+
         let isAlive = false;
         try {
           const res = await http.get(cleanCheckLink, { responseType: 'stream', timeout: 7000 });
